@@ -1,0 +1,43 @@
+# --- Sirlar va muhit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+
+# --- Ichki hujjatlar va yordamchi fayllar (faqat lokal) ---
+docs/
+CLAUDE.local.md
+.claude/
+
+# --- IDE va workspace ---
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+
+# --- OS fayllari ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Loglar, vaqtinchalik fayllar, backup ---
+*.log
+logs/
+tmp/
+*.tmp
+*.bak
+backups/
+*.dump
+*.sql.gz
+
+# --- Node / Vite ---
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
