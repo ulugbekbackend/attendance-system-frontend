@@ -16,3 +16,13 @@ API klienti backend OpenAPI sxemasidan generatsiya qilinadi (`openapi-typescript
 
 - Backend (API): `attendance-system-backend`
 - Mobil ilova: `attendance-system-mobile`
+
+## Yo'l xaritasi
+
+Butun tizim bo'yicha (backend, web panel, mobil ilova):
+
+- ✅ **Poydevor** — Django API skeleti, yuz servisi, Docker, CI
+- 🟡 **MVP** — ✅ ma'lumotlar modeli va admin · ⬜ yuzni tanish servisi · ⬜ check-in / check-out API · ⬜ mobil ilova · ⬜ bitta filialda pilot
+- ⬜ **Ishonchlilik** — rasm bilan aldashdan himoya (liveness), yuk testi, xatolarni kuzatish
+- ⬜ **Boshqaruv paneli** — HR va rahbarlar uchun web panel
+- ⬜ **Avtomatlashtirish** — kelmaganlarni avtomatik belgilash, oylik Excel tabel, Telegram xabarlari
