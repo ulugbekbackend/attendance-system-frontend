@@ -323,6 +323,40 @@ export interface paths {
         patch: operations["manage_employees_partial_update"];
         trace?: never;
     };
+    "/api/v1/manage/employees/{id}/activate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Xodimlar: ro'yxat, qo'shish, tahrirlash va amallar. O'chirish yo'q — `deactivate`. */
+        post: operations["manage_employees_activate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/employees/{id}/close-enroll/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Xodimlar: ro'yxat, qo'shish, tahrirlash va amallar. O'chirish yo'q — `deactivate`. */
+        post: operations["manage_employees_close_enroll_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/employees/{id}/deactivate/": {
         parameters: {
             query?: never;
@@ -1635,6 +1669,50 @@ export interface operations {
                 "multipart/form-data": components["schemas"]["PatchedEmployeeUpdateRequest"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelEmployee"];
+                };
+            };
+        };
+    };
+    manage_employees_activate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this xodim. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelEmployee"];
+                };
+            };
+        };
+    };
+    manage_employees_close_enroll_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this xodim. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {

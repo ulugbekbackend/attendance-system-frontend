@@ -22,12 +22,14 @@ import { isPasswordValid } from '../../../shared/password'
 import { PasswordField } from '../../../shared/ui/PasswordField'
 import type { AdminContext } from '../AdminLayout'
 
-type Action = 'open-enroll' | 'reset-face' | 'deactivate'
+type Action = 'open-enroll' | 'close-enroll' | 'reset-face' | 'deactivate' | 'activate'
 
 const ACTIONS: Record<Action, { label: string; confirm?: string }> = {
   'open-enroll': { label: "Yuz ro'yxatini ochish" },
+  'close-enroll': { label: "Yuz ro'yxatini yopish" },
   'reset-face': { label: "Yuzni qayta o'rnatish", confirm: "Eski yuz ma'lumotlari o'chiriladi va xodim yuzini qaytadan ro'yxatdan o'tkazadi. Davom etasizmi?" },
   deactivate: { label: 'Deaktiv qilish', confirm: "Xodim tizimga kira olmaydi, yuz ma'lumotlari o'chiriladi (davomat tarixi qoladi). Davom etasizmi?" },
+  activate: { label: 'Qayta faollashtirish', confirm: "Xodim yana tizimga kira oladi. Yuz ma'lumotlari deaktivda o'chirilgan — yuzini qaytadan ro'yxatdan o'tkazadi. Davom etasizmi?" },
 }
 
 export function EmployeesPage() {
@@ -49,8 +51,10 @@ export function EmployeesPage() {
     mutationFn: ({ id, kind }: { id: number; kind: Action }) => {
       const path = {
         'open-enroll': '/api/v1/manage/employees/{id}/open-enroll/',
+        'close-enroll': '/api/v1/manage/employees/{id}/close-enroll/',
         'reset-face': '/api/v1/manage/employees/{id}/reset-face/',
         deactivate: '/api/v1/manage/employees/{id}/deactivate/',
+        activate: '/api/v1/manage/employees/{id}/activate/',
       } as const
       return unwrap(api.POST(path[kind], { params: { path: { id } } }))
     },
@@ -123,6 +127,11 @@ export function EmployeesPage() {
                   </div>
                 </td>
                 <td className="px-4 py-3">
+                  {!e.is_active && (
+                    <Button variant="secondary" onClick={() => run(e, 'activate')}>
+                      Qayta faollashtirish
+                    </Button>
+                  )}
                   {e.is_active && (
                     <div className="flex flex-wrap gap-1">
                       <Button variant="ghost" onClick={() => setModal({ type: 'edit', employee: e })}>
@@ -131,12 +140,17 @@ export function EmployeesPage() {
                       <Button variant="ghost" onClick={() => setModal({ type: 'password', employee: e })}>
                         Parol
                       </Button>
-                      {e.is_enrolled ? (
+                      {e.is_enrolled && (
                         <Button variant="ghost" onClick={() => run(e, 'reset-face')}>
                           Yuzni qayta o'rnatish
                         </Button>
+                      )}
+                      {e.can_enroll ? (
+                        <Button variant="ghost" onClick={() => run(e, 'close-enroll')}>
+                          Yuz ro'yxatini yopish
+                        </Button>
                       ) : (
-                        !e.can_enroll && (
+                        !e.is_enrolled && (
                           <Button variant="ghost" onClick={() => run(e, 'open-enroll')}>
                             Yuz ro'yxatini ochish
                           </Button>

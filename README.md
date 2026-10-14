@@ -9,7 +9,7 @@ Keyinchalik boshqa web modullar ham shu repoda (`src/modules/<nom>/`) bo'ladi.
 |---|---|
 | Bosh sahifa | Sana va filial bo'yicha: ish kuni, kelganlar, kechikkanlar, kelmaganlar, ketganlar; kunlik jadval (kelish selfisi bilan) |
 | Shubhali urinishlar | Rad etilgan kelish / ketish / yuz ro'yxati urinishlari: sabab, masofa, GPS aniqligi, dalil rasmi |
-| Xodimlar | Qidiruv, qo'shish (telefon + parol), tahrirlash, parolni yangilash, yuz ro'yxatini ochish / qayta o'rnatish, deaktiv qilish |
+| Xodimlar | Qidiruv, qo'shish (telefon + parol), tahrirlash, parolni yangilash, yuz ro'yxatini ochish / yopish / qayta o'rnatish, deaktiv qilish va qayta faollashtirish |
 | Filiallar | Koordinata va radius (Google Maps'dan nusxalangan "lat, lng" ni joylash mumkin) |
 | Smenalar | Har hafta kuni uchun ish vaqti, kechikishga ruxsat |
 
