@@ -1,16 +1,57 @@
 # attendance-system-frontend
 
-Attendance — xodimlar davomati tizimining web qismi (React): HR va rahbarlar uchun boshqaruv paneli,
-keyinchalik boshqa web modullar ham shu repoda bo'ladi.
+Attendance — xodimlar davomati tizimining web qismi: HR, menejer va adminlar uchun **boshqaruv paneli**.
+Keyinchalik boshqa web modullar ham shu repoda (`src/modules/<nom>/`) bo'ladi.
 
-## Holat
+## Boshqaruv paneli (`/admin`)
 
-Kod hali yo'q — panel keyin quriladi.
+| Sahifa | Nima bor |
+|---|---|
+| Bosh sahifa | Sana va filial bo'yicha: ish kuni, kelganlar, kechikkanlar, kelmaganlar, ketganlar; kunlik jadval (kelish selfisi bilan) |
+| Shubhali urinishlar | Rad etilgan kelish / ketish / yuz ro'yxati urinishlari: sabab, masofa, GPS aniqligi, dalil rasmi |
+| Xodimlar | Qidiruv, qo'shish (telefon + parol), tahrirlash, parolni yangilash, yuz ro'yxatini ochish / qayta o'rnatish, deaktiv qilish |
+| Filiallar | Koordinata va radius (Google Maps'dan nusxalangan "lat, lng" ni joylash mumkin) |
+| Smenalar | Har hafta kuni uchun ish vaqti, kechikishga ruxsat |
 
-## Rejalashtirilgan stek
+- **Kim kiradi:** menejer va admin. Menejer faqat o'ziga biriktirilgan filiallarni ko'radi; filial va smenani faqat admin o'zgartiradi.
+- Biometrik rasmlar faqat himoyalangan endpoint orqali (token bilan) yuklanadi.
+- Hamma vaqtlar Toshkent vaqtida ko'rsatiladi.
 
-React 19 + TypeScript, Vite, TanStack Query, React Router, Tailwind CSS, `react-leaflet`,
+## Stek
+
+React 19 + TypeScript, Vite, TanStack Query, React Router, Tailwind CSS.
 API klienti backend OpenAPI sxemasidan generatsiya qilinadi (`openapi-typescript` + `openapi-fetch`).
+
+## Ishga tushirish
+
+Backend lokal ishlab turishi kerak (`http://localhost:8000`, `attendance-system-backend`).
+
+```bash
+npm install
+npm run dev          # http://localhost:5173/admin — /api so'rovlari backend'ga proksi qilinadi
+```
+
+Menejer yoki admin hisobi bilan kiring (telefon + parol). Menejerni filialga Django admin'da biriktirasiz
+(`Filiallar → menejerlar`).
+
+## Buyruqlar
+
+```bash
+npm run gen:api      # backend sxemasidan tiplar: src/shared/api/schema.d.ts
+npm run lint         # eslint
+npm run typecheck    # tsc --noEmit
+npm run build        # production build (dist/)
+```
+
+API o'zgarsa: `npm run gen:api` → `npm run typecheck` mos kelmagan joylarni ko'rsatadi.
+
+## Tuzilma
+
+```
+src/
+├── shared/          # api klient, auth, UI komponentlar, formatlash
+└── modules/admin/   # boshqaruv paneli sahifalari
+```
 
 ## Bog'liq repolar
 
@@ -22,7 +63,7 @@ API klienti backend OpenAPI sxemasidan generatsiya qilinadi (`openapi-typescript
 Butun tizim bo'yicha (backend, web panel, mobil ilova):
 
 - ✅ **Poydevor** — Django API skeleti, yuz servisi, Docker, CI
-- 🟡 **MVP** — ✅ ma'lumotlar modeli va admin · ⬜ yuzni tanish servisi · ⬜ check-in / check-out API · ⬜ mobil ilova · ⬜ bitta filialda pilot
-- ⬜ **Ishonchlilik** — rasm bilan aldashdan himoya (liveness), yuk testi, xatolarni kuzatish
-- ⬜ **Boshqaruv paneli** — HR va rahbarlar uchun web panel
+- 🟡 **MVP** — ✅ ma'lumotlar modeli va admin · ✅ yuzni tanish servisi · ✅ check-in / check-out API · ✅ mobil ilova · ⬜ bitta filialda pilot
+- ⬜ **Ishonchlilik** — rasm bilan aldashdan himoya (server tomonda), yuk testi, xatolarni kuzatish
+- 🟡 **Boshqaruv paneli** — ✅ boshlang'ich panel (bosh sahifa, shubhali urinishlar, xodimlar, filiallar, smenalar) · ⬜ statistika, oylik tabel
 - ⬜ **Avtomatlashtirish** — kelmaganlarni avtomatik belgilash, oylik Excel tabel, Telegram xabarlari
