@@ -27,9 +27,14 @@ API klienti backend OpenAPI sxemasidan generatsiya qilinadi (`openapi-typescript
 Backend lokal ishlab turishi kerak (`http://localhost:8000`, `attendance-system-backend`).
 
 ```bash
+cp .env.example .env # VITE_API_URL — backend manzili (standart: http://localhost:8000)
 npm install
-npm run dev          # http://localhost:5173/admin — /api so'rovlari backend'ga proksi qilinadi
+npm run dev          # http://localhost:5173/admin
 ```
+
+Backend `.env` dagi `CORS_ALLOWED_ORIGINS` ga panel manzili (`http://localhost:5173`) kiritilgan bo'lishi kerak.
+`VITE_API_URL` bo'sh qoldirilsa, so'rovlar panel bilan bir domenga ketadi (prod'da Nginx `/api` ni backend'ga uzatadi).
+`.env` o'zgarsa — `npm run dev` / `npm run build` qayta ishga tushiriladi (qiymat build vaqtida qo'yiladi).
 
 Menejer yoki admin hisobi bilan kiring (telefon + parol). Menejerni filialga Django admin'da biriktirasiz
 (`Filiallar → menejerlar`).

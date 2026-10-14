@@ -16,6 +16,9 @@ export class ApiError extends Error {
   }
 }
 
+/** Backend manzili `.env` dagi `VITE_API_URL` dan; bo'sh bo'lsa — shu domen (prod'da Nginx orqali). */
+export const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
+
 const ACCESS = 'attendance.access'
 const REFRESH = 'attendance.refresh'
 
@@ -47,7 +50,7 @@ let refreshing: Promise<boolean> | null = null
 async function refreshTokens(): Promise<boolean> {
   const refresh = tokens.refresh
   if (!refresh) return false
-  refreshing ??= fetch('/api/v1/auth/refresh/', {
+  refreshing ??= fetch(`${API_URL}/api/v1/auth/refresh/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ refresh }),
@@ -84,7 +87,7 @@ const auth: Middleware = {
   },
 }
 
-export const api = createClient<paths>({ baseUrl: '' })
+export const api = createClient<paths>({ baseUrl: API_URL })
 api.use(auth)
 
 type Result<T> = { data?: T; error?: unknown; response: Response }
@@ -104,9 +107,10 @@ export async function unwrap<T>(promise: Promise<Result<T>>): Promise<T> {
 
 /** Himoyalangan rasm (Authorization bilan) → brauzerda ko'rsatish uchun object URL. */
 export async function fetchPhotoUrl(path: string): Promise<string> {
-  let response = await fetch(path, { headers: { Authorization: `Bearer ${tokens.access}` } })
+  const url = `${API_URL}${path}`
+  let response = await fetch(url, { headers: { Authorization: `Bearer ${tokens.access}` } })
   if (response.status === 401 && (await refreshTokens())) {
-    response = await fetch(path, { headers: { Authorization: `Bearer ${tokens.access}` } })
+    response = await fetch(url, { headers: { Authorization: `Bearer ${tokens.access}` } })
   }
   if (!response.ok) throw new ApiError('photo', "Rasm yo'q yoki saqlash muddati tugagan.", response.status)
   return URL.createObjectURL(await response.blob())
