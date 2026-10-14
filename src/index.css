@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* Mobil ilova bilan bir xil ranglar (designs/mobile). */
+@theme {
+  --color-primary: #0b4f7c;
+  --color-primary-dark: #0a3a5e;
+  --color-bg: #f4f7fc;
+  --color-ink: #0f2a44;
+  --color-muted: #5b6b7c;
+  --color-info: #e3eefb;
+  --color-success: #1e8e4e;
+  --color-success-bg: #ddf4e5;
+  --color-danger: #c62828;
+  --color-danger-bg: #fde2e2;
+  --color-warning: #b26a00;
+  --color-warning-bg: #fff1d6;
+  --font-sans: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
