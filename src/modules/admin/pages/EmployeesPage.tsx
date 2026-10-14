@@ -18,6 +18,8 @@ import {
   Spinner,
   Table,
 } from '../../../shared/ui/ui'
+import { isPasswordValid } from '../../../shared/password'
+import { PasswordField } from '../../../shared/ui/PasswordField'
 import type { AdminContext } from '../AdminLayout'
 
 type Action = 'open-enroll' | 'reset-face' | 'deactivate'
@@ -239,9 +241,7 @@ function EmployeeForm({
                 />
               </div>
             </Field>
-            <Field label="Parol" hint="Kamida 8 belgi; faqat raqamdan iborat bo'lmasin">
-              <Input type="text" value={form.password} onChange={set('password')} required autoComplete="new-password" />
-            </Field>
+            <PasswordField value={form.password} onChange={(password) => setForm({ ...form, password })} />
           </>
         )}
         <div className="grid grid-cols-2 gap-3">
@@ -282,7 +282,7 @@ function EmployeeForm({
           <Button type="button" variant="secondary" onClick={onClose}>
             Bekor qilish
           </Button>
-          <Button type="submit" disabled={save.isPending}>
+          <Button type="submit" disabled={save.isPending || (!employee && !isPasswordValid(form.password))}>
             {save.isPending ? 'Saqlanmoqda...' : 'Saqlash'}
           </Button>
         </div>
@@ -318,15 +318,13 @@ function PasswordForm({ employee, onClose }: { employee: Employee; onClose: () =
           }}
           className="space-y-4"
         >
-          <Field label="Yangi parol" hint="Kamida 8 belgi; faqat raqamdan iborat bo'lmasin">
-            <Input type="text" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="new-password" />
-          </Field>
+          <PasswordField label="Yangi parol" value={password} onChange={setPassword} />
           {error && <ErrorBox>{error}</ErrorBox>}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={onClose}>
               Bekor qilish
             </Button>
-            <Button type="submit" disabled={save.isPending}>
+            <Button type="submit" disabled={save.isPending || !isPasswordValid(password)}>
               Saqlash
             </Button>
           </div>
