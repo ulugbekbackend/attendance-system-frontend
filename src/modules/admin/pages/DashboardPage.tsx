@@ -22,6 +22,7 @@ export function DashboardPage() {
   const { profile } = useOutletContext<AdminContext>()
   const [date, setDate] = useState(todayIso)
   const [branch, setBranch] = useState('')
+  const [status, setStatus] = useState<DailyRow['status'] | ''>('')
   const [photo, setPhoto] = useState<DailyRow | null>(null)
   const query = { date, ...(branch ? { branch: Number(branch) } : {}) }
 
@@ -30,9 +31,10 @@ export function DashboardPage() {
     queryFn: () => unwrap(api.GET('/api/v1/manage/dashboard/', { params: { query } })),
     refetchInterval: 60_000,
   })
+  const rowsQuery = { ...query, ...(status ? { status } : {}) }
   const rows = useQuery({
-    queryKey: ['daily', query],
-    queryFn: () => unwrap(api.GET('/api/v1/manage/attendance/daily/', { params: { query } })),
+    queryKey: ['daily', rowsQuery],
+    queryFn: () => unwrap(api.GET('/api/v1/manage/attendance/daily/', { params: { query: rowsQuery } })),
     refetchInterval: 60_000,
   })
 
@@ -59,6 +61,16 @@ export function DashboardPage() {
                 </Select>
               </Field>
             )}
+            <Field label="Holat">
+              <Select value={status} onChange={(e) => setStatus(e.target.value as DailyRow['status'] | '')}>
+                <option value="">Hammasi</option>
+                {(Object.keys(STATUS) as DailyRow['status'][]).map((key) => (
+                  <option key={key} value={key}>
+                    {STATUS[key].label}
+                  </option>
+                ))}
+              </Select>
+            </Field>
           </>
         }
       />
@@ -116,7 +128,7 @@ export function DashboardPage() {
               </tr>
             ))
           ) : (
-            <EmptyRow colSpan={8}>Xodimlar yo'q</EmptyRow>
+            <EmptyRow colSpan={8}>{status ? `"${STATUS[status].label}" holatida xodim yo'q` : "Xodimlar yo'q"}</EmptyRow>
           )}
         </Table>
       )}
