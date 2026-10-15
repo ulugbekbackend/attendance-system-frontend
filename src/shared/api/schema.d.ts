@@ -271,6 +271,84 @@ export interface paths {
         patch: operations["manage_branches_partial_update"];
         trace?: never;
     };
+    "/api/v1/manage/consent-texts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        get: operations["manage_consent_texts_list"];
+        put?: never;
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        post: operations["manage_consent_texts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/consent-texts/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        get: operations["manage_consent_texts_retrieve"];
+        put?: never;
+        post?: never;
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        delete: operations["manage_consent_texts_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        patch: operations["manage_consent_texts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/manage/consent-texts/{id}/activate/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Biometrik rozilik matni versiyalari (faqat admin).
+         *
+         *     Yangi versiya qoralama sifatida yaratiladi, keyin faollashtiriladi. Ishlatilgan versiya o'zgarmaydi.
+         */
+        post: operations["manage_consent_texts_activate_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/dashboard/": {
         parameters: {
             query?: never;
@@ -425,6 +503,42 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/manage/holidays/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Bayram kunlari: admin o'zgartiradi, menejer ko'radi (umumiy + o'z filiallari). */
+        get: operations["manage_holidays_list"];
+        put?: never;
+        /** @description Bayram kunlari: admin o'zgartiradi, menejer ko'radi (umumiy + o'z filiallari). */
+        post: operations["manage_holidays_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/holidays/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** @description Bayram kunlari: admin o'zgartiradi, menejer ko'radi (umumiy + o'z filiallari). */
+        delete: operations["manage_holidays_destroy"];
+        options?: never;
+        head?: never;
+        /** @description Bayram kunlari: admin o'zgartiradi, menejer ko'radi (umumiy + o'z filiallari). */
+        patch: operations["manage_holidays_partial_update"];
+        trace?: never;
+    };
     "/api/v1/manage/profile/": {
         parameters: {
             query?: never;
@@ -472,6 +586,23 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["manage_shifts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/manage/stats/summary/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Davr statistikasi: jami va xodimlar bo'yicha (standart: joriy oy boshidan bugungacha, ko'pi bilan 62 kun). */
+        get: operations["manage_stats_summary_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/me/": {
@@ -690,6 +821,8 @@ export interface components {
             /** @default 0 */
             early_leave_minutes: number;
             worked_minutes: number | null;
+            /** @description Bayram nomi (shu kun bayram bo'lsa) */
+            holiday: string | null;
             readonly has_check_in_photo: boolean;
         };
         /**
@@ -697,10 +830,11 @@ export interface components {
          *     * `late` - late
          *     * `absent` - absent
          *     * `waiting` - waiting
+         *     * `holiday` - holiday
          *     * `day_off` - day_off
          * @enum {string}
          */
-        DailyRowStatusEnum: "present" | "late" | "absent" | "waiting" | "day_off";
+        DailyRowStatusEnum: "present" | "late" | "absent" | "waiting" | "holiday" | "day_off";
         DailySummary: {
             /** Format: date */
             date: string;
@@ -714,6 +848,8 @@ export interface components {
             absent: number;
             /** @description Smena hali tugamagan, kelmagan */
             waiting: number;
+            /** @description Bayram sababli kelmaganlar */
+            holiday: number;
             day_off: number;
             checked_out: number;
         };
@@ -908,6 +1044,31 @@ export interface components {
             /** Faol */
             is_active?: boolean;
         };
+        PanelConsentText: {
+            readonly id: number;
+            /** Versiya */
+            readonly version: number;
+            /** Matn */
+            text: string;
+            /** Faol */
+            readonly is_active: boolean;
+            /**
+             * Yaratilgan
+             * Format: date-time
+             */
+            readonly created_at: string;
+            /**
+             * @description Shu versiyaga rozi bo'lgan xodimlar
+             * @default 0
+             */
+            readonly accepted_count: number;
+            /** @description Faol yoki rozilik olingan matn tahrirlanmaydi */
+            readonly is_locked: boolean;
+        };
+        PanelConsentTextRequest: {
+            /** Matn */
+            text: string;
+        };
         PanelEmployee: {
             readonly id: number;
             readonly phone: string;
@@ -933,6 +1094,30 @@ export interface components {
             phone: string;
             position: string;
             branch: string;
+        };
+        PanelHoliday: {
+            readonly id: number;
+            /**
+             * Sana
+             * Format: date
+             */
+            date: string;
+            /** Nomi */
+            name: string;
+            /** @description Bo'sh — barcha filiallar */
+            branch?: number | null;
+            readonly branch_name: string | null;
+        };
+        PanelHolidayRequest: {
+            /**
+             * Sana
+             * Format: date
+             */
+            date: string;
+            /** Nomi */
+            name: string;
+            /** @description Bo'sh — barcha filiallar */
+            branch?: number | null;
         };
         PanelShift: {
             readonly id: number;
@@ -1019,6 +1204,21 @@ export interface components {
             /** Faol */
             is_active?: boolean;
         };
+        PatchedPanelConsentTextRequest: {
+            /** Matn */
+            text?: string;
+        };
+        PatchedPanelHolidayRequest: {
+            /**
+             * Sana
+             * Format: date
+             */
+            date?: string;
+            /** Nomi */
+            name?: string;
+            /** @description Bo'sh — barcha filiallar */
+            branch?: number | null;
+        };
         PatchedPanelShiftRequest: {
             /** Nomi */
             name?: string;
@@ -1083,6 +1283,53 @@ export interface components {
             start_time: string;
             /** Format: time */
             end_time: string;
+        };
+        StatsEmployeeRow: {
+            /** @description Ish kunlari (kelgan + kelmagan) */
+            work_days: number;
+            came: number;
+            on_time: number;
+            late: number;
+            /** @description Kechikish daqiqalari jami */
+            late_minutes: number;
+            /** @description Bitta kechikishga o'rtacha daqiqa */
+            average_late_minutes: number;
+            /** @description O'rtacha kelish vaqti, HH:MM */
+            average_check_in: string | null;
+            early_leave: number;
+            absent: number;
+            holiday: number;
+            worked_minutes: number;
+            employee: components["schemas"]["PanelEmployeeBrief"];
+        };
+        StatsSummary: {
+            /** Format: date */
+            date_from: string;
+            /**
+             * Format: date
+             * @description Bugundan keyingi kunlar hisobga olinmaydi
+             */
+            date_to: string;
+            employees_count: number;
+            totals: components["schemas"]["StatsTotals"];
+            employees: components["schemas"]["StatsEmployeeRow"][];
+        };
+        StatsTotals: {
+            /** @description Ish kunlari (kelgan + kelmagan) */
+            work_days: number;
+            came: number;
+            on_time: number;
+            late: number;
+            /** @description Kechikish daqiqalari jami */
+            late_minutes: number;
+            /** @description Bitta kechikishga o'rtacha daqiqa */
+            average_late_minutes: number;
+            /** @description O'rtacha kelish vaqti, HH:MM */
+            average_check_in: string | null;
+            early_leave: number;
+            absent: number;
+            holiday: number;
+            worked_minutes: number;
         };
         Today: {
             /** Format: date-time */
@@ -1441,6 +1688,8 @@ export interface operations {
                 branch?: number;
                 /** @description YYYY-MM-DD (standart: bugun) */
                 date?: string;
+                /** @description Holat bo'yicha filtr */
+                status?: "absent" | "day_off" | "holiday" | "late" | "present" | "waiting";
             };
             header?: never;
             path?: never;
@@ -1548,6 +1797,143 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PanelBranch"];
+                };
+            };
+        };
+    };
+    manage_consent_texts_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelConsentText"][];
+                };
+            };
+        };
+    };
+    manage_consent_texts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PanelConsentTextRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PanelConsentTextRequest"];
+                "multipart/form-data": components["schemas"]["PanelConsentTextRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelConsentText"];
+                };
+            };
+        };
+    };
+    manage_consent_texts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this rozilik matni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelConsentText"];
+                };
+            };
+        };
+    };
+    manage_consent_texts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this rozilik matni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    manage_consent_texts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this rozilik matni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPanelConsentTextRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPanelConsentTextRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPanelConsentTextRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelConsentText"];
+                };
+            };
+        };
+    };
+    manage_consent_texts_activate_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this rozilik matni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelConsentText"];
                 };
             };
         };
@@ -1817,6 +2203,104 @@ export interface operations {
             };
         };
     };
+    manage_holidays_list: {
+        parameters: {
+            query?: {
+                /** @description Filial ID — shu filialniki va umumiylar */
+                branch?: number;
+                /** @description Yil (standart: hammasi) */
+                year?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelHoliday"][];
+                };
+            };
+        };
+    };
+    manage_holidays_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PanelHolidayRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PanelHolidayRequest"];
+                "multipart/form-data": components["schemas"]["PanelHolidayRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelHoliday"];
+                };
+            };
+        };
+    };
+    manage_holidays_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this bayram kuni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    manage_holidays_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this bayram kuni. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPanelHolidayRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPanelHolidayRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPanelHolidayRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PanelHoliday"];
+                };
+            };
+        };
+    };
     manage_profile_retrieve: {
         parameters: {
             query?: never;
@@ -1926,6 +2410,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PanelShift"];
+                };
+            };
+        };
+    };
+    manage_stats_summary_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Filial ID */
+                branch?: number;
+                /** @description YYYY-MM-DD (standart: oy boshi) */
+                date_from?: string;
+                /** @description YYYY-MM-DD (standart: bugun) */
+                date_to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StatsSummary"];
                 };
             };
         };

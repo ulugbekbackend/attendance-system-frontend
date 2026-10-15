@@ -9,6 +9,7 @@ import { AttemptsPage } from './modules/admin/pages/AttemptsPage'
 import { BranchesPage } from './modules/admin/pages/BranchesPage'
 import { DashboardPage } from './modules/admin/pages/DashboardPage'
 import { EmployeesPage } from './modules/admin/pages/EmployeesPage'
+import { HolidaysPage } from './modules/admin/pages/HolidaysPage'
 import { LoginPage } from './modules/admin/pages/LoginPage'
 import { ShiftsPage } from './modules/admin/pages/ShiftsPage'
 
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: 'employees', element: <EmployeesPage /> },
       { path: 'branches', element: <BranchesPage /> },
       { path: 'shifts', element: <ShiftsPage /> },
+      { path: 'holidays', element: <HolidaysPage /> },
     ],
   },
   { path: '*', element: <Navigate to="/admin" replace /> },

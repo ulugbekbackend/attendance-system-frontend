@@ -5,12 +5,13 @@ import type { Profile } from '../../shared/api/types'
 import { useAuth } from '../../shared/auth/auth'
 import { Button, Spinner } from '../../shared/ui/ui'
 
-const NAV = [
+const NAV: { to: string; label: string; icon: string; end?: boolean; adminOnly?: boolean }[] = [
   { to: '/admin', label: 'Bosh sahifa', icon: '🏠', end: true },
   { to: '/admin/attempts', label: 'Shubhali urinishlar', icon: '⚠️' },
   { to: '/admin/employees', label: 'Xodimlar', icon: '👥' },
   { to: '/admin/branches', label: 'Filiallar', icon: '🏢' },
   { to: '/admin/shifts', label: 'Smenalar', icon: '🕘' },
+  { to: '/admin/holidays', label: 'Bayramlar', icon: '🎉' },
 ]
 
 export type AdminContext = { profile: Profile }
@@ -52,7 +53,7 @@ export function AdminLayout() {
           </div>
         </div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible">
-          {NAV.map((item) => (
+          {NAV.filter((item) => !item.adminOnly || me.is_admin).map((item) => (
             <NavLink
               key={item.to}
               to={item.to}

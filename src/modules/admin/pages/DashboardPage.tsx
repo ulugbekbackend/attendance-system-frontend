@@ -14,6 +14,7 @@ const STATUS: Record<DailyRow['status'], { label: string; tone: Tone }> = {
   late: { label: 'Kechikdi', tone: 'danger' },
   absent: { label: 'Kelmadi', tone: 'danger' },
   waiting: { label: 'Kutilmoqda', tone: 'neutral' },
+  holiday: { label: 'Bayram', tone: 'info' },
   day_off: { label: 'Dam olish', tone: 'info' },
 }
 
@@ -63,7 +64,11 @@ export function DashboardPage() {
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
-        <Stat label="Ish kuni" value={s?.scheduled} hint={s ? `${s.employees} ta faol xodim` : ''} />
+        <Stat
+          label="Ish kuni"
+          value={s?.scheduled}
+          hint={s ? `${s.employees} ta faol xodim${s.holiday ? `, ${s.holiday} ta bayram` : ''}` : ''}
+        />
         <Stat label="Kelganlar" value={s?.came} hint={s ? `${s.on_time} ta o'z vaqtida` : ''} tone="text-success" />
         <Stat label="Kechikkanlar" value={s?.late} tone="text-danger" />
         <Stat label="Kelmaganlar" value={s?.absent} hint={s?.waiting ? `${s.waiting} ta kutilmoqda` : ''} tone="text-danger" />
@@ -85,6 +90,7 @@ export function DashboardPage() {
                 <td className="px-4 py-3 text-muted">{row.employee.branch}</td>
                 <td className="px-4 py-3">
                   <Badge tone={STATUS[row.status].tone}>{STATUS[row.status].label}</Badge>
+                  {row.holiday && <div className="mt-1 text-xs text-muted">{row.holiday}</div>}
                 </td>
                 <td className="px-4 py-3">
                   <div className={`font-semibold ${row.status === 'late' ? 'text-danger' : 'text-ink'}`}>{time(row.check_in_at)}</div>
