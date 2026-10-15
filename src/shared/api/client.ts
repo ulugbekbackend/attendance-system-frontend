@@ -83,7 +83,9 @@ const auth: Middleware = {
     }
     const retry = new Request(request, { headers: new Headers(request.headers) })
     retry.headers.set('Authorization', `Bearer ${tokens.access}`)
-    return options.fetch(retry)
+    // `options.fetch(...)` ko'rinishida chaqirilsa `this` = options bo'lib, brauzer "Illegal invocation" beradi
+    const retryFetch = options.fetch
+    return retryFetch(retry)
   },
 }
 
