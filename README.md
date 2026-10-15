@@ -7,13 +7,17 @@ Keyinchalik boshqa web modullar ham shu repoda (`src/modules/<nom>/`) bo'ladi.
 
 | Sahifa | Nima bor |
 |---|---|
-| Bosh sahifa | Sana va filial bo'yicha: ish kuni, kelganlar, kechikkanlar, kelmaganlar, ketganlar; kunlik jadval (kelish selfisi bilan) |
+| Bosh sahifa | Sana va filial bo'yicha: ish kuni, kelganlar, kechikkanlar, kelmaganlar, ketganlar; kunlik jadval (kelish selfisi bilan, holat bo'yicha filtr) |
+| Hisobot | Tanlangan davr (≤ 62 kun): kechikishlar soni va daqiqalari, kelmagan kunlar, erta ketishlar, o'rtacha kelish vaqti — jami va har xodim bo'yicha |
 | Shubhali urinishlar | Rad etilgan kelish / ketish / yuz ro'yxati urinishlari: sabab, masofa, GPS aniqligi, dalil rasmi |
 | Xodimlar | Qidiruv, qo'shish (telefon + parol), tahrirlash, parolni yangilash, yuz ro'yxatini ochish / yopish / qayta o'rnatish, deaktiv qilish va qayta faollashtirish |
 | Filiallar | Koordinata va radius (Google Maps'dan nusxalangan "lat, lng" ni joylash mumkin) |
 | Smenalar | Har hafta kuni uchun ish vaqti, kechikishga ruxsat |
+| Bayramlar | Umumiy yoki filialga xos bayram kunlari — shu kuni kelmagan xodim "kelmadi" deb hisoblanmaydi |
+| Rozilik matni | Biometrik rozilik matni versiyalari: qoralama, tahrirlash, faol qilish (faqat admin) |
 
-- **Kim kiradi:** menejer va admin. Menejer faqat o'ziga biriktirilgan filiallarni ko'radi; filial va smenani faqat admin o'zgartiradi.
+- **Kim kiradi:** menejer va admin. Menejer faqat o'ziga biriktirilgan filiallarni ko'radi; filial, smena va bayramlarni
+  faqat admin o'zgartiradi; rozilik matni bo'limi faqat admin uchun.
 - Biometrik rasmlar faqat himoyalangan endpoint orqali (token bilan) yuklanadi.
 - Hamma vaqtlar Toshkent vaqtida ko'rsatiladi.
 
@@ -70,5 +74,5 @@ Butun tizim bo'yicha (backend, web panel, mobil ilova):
 - ✅ **Poydevor** — Django API skeleti, yuz servisi, Docker, CI
 - 🟡 **MVP** — ✅ ma'lumotlar modeli va admin · ✅ yuzni tanish servisi · ✅ check-in / check-out API · ✅ mobil ilova · ⬜ bitta filialda pilot
 - ⬜ **Ishonchlilik** — rasm bilan aldashdan himoya (server tomonda), yuk testi, xatolarni kuzatish
-- 🟡 **Boshqaruv paneli** — ✅ boshlang'ich panel (bosh sahifa, shubhali urinishlar, xodimlar, filiallar, smenalar) · ⬜ statistika, oylik tabel
+- 🟡 **Boshqaruv paneli** — ✅ bosh sahifa, shubhali urinishlar, xodimlar, filiallar, smenalar · ✅ bayram kunlari, davr hisoboti, rozilik matni · ⬜ filialni xaritada tanlash
 - ⬜ **Avtomatlashtirish** — kelmaganlarni avtomatik belgilash, oylik Excel tabel, Telegram xabarlari
