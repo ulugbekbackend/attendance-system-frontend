@@ -11,6 +11,7 @@ import { DashboardPage } from './modules/admin/pages/DashboardPage'
 import { EmployeesPage } from './modules/admin/pages/EmployeesPage'
 import { HolidaysPage } from './modules/admin/pages/HolidaysPage'
 import { LoginPage } from './modules/admin/pages/LoginPage'
+import { ReportPage } from './modules/admin/pages/ReportPage'
 import { ShiftsPage } from './modules/admin/pages/ShiftsPage'
 
 const queryClient = new QueryClient({
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
     element: <AdminLayout />,
     children: [
       { index: true, element: <DashboardPage /> },
+      { path: 'report', element: <ReportPage /> },
       { path: 'attempts', element: <AttemptsPage /> },
       { path: 'employees', element: <EmployeesPage /> },
       { path: 'branches', element: <BranchesPage /> },

@@ -7,6 +7,7 @@ import { Button, Spinner } from '../../shared/ui/ui'
 
 const NAV: { to: string; label: string; icon: string; end?: boolean; adminOnly?: boolean }[] = [
   { to: '/admin', label: 'Bosh sahifa', icon: '🏠', end: true },
+  { to: '/admin/report', label: 'Hisobot', icon: '📊' },
   { to: '/admin/attempts', label: 'Shubhali urinishlar', icon: '⚠️' },
   { to: '/admin/employees', label: 'Xodimlar', icon: '👥' },
   { to: '/admin/branches', label: 'Filiallar', icon: '🏢' },
