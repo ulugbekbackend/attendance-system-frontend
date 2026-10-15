@@ -3,7 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { useOutletContext } from 'react-router'
 
 import { api, errorText, unwrap } from '../../../shared/api/client'
-import type { Employee } from '../../../shared/api/types'
+import type { Employee, EmployeeType } from '../../../shared/api/types'
 import { phone } from '../../../shared/format'
 import {
   Badge,
@@ -24,6 +24,11 @@ import type { AdminContext } from '../AdminLayout'
 
 type Action = 'open-enroll' | 'close-enroll' | 'reset-face' | 'deactivate' | 'activate'
 
+const EMPLOYEE_TYPES: Record<EmployeeType, string> = {
+  office: 'Ofis xodimi',
+  collector: 'Undiruvchi',
+}
+
 const ACTIONS: Record<Action, { label: string; confirm?: string }> = {
   'open-enroll': { label: "Yuz ro'yxatini ochish" },
   'close-enroll': { label: "Yuz ro'yxatini yopish" },
@@ -37,11 +42,12 @@ export function EmployeesPage() {
   const queryClient = useQueryClient()
   const [search, setSearch] = useState('')
   const [active, setActive] = useState<'true' | 'false' | 'all'>('true')
+  const [type, setType] = useState<EmployeeType | ''>('')
   const [page, setPage] = useState(1)
   const [modal, setModal] = useState<{ type: 'create' } | { type: 'edit' | 'password'; employee: Employee } | null>(null)
   const [message, setMessage] = useState<string | null>(null)
 
-  const query = { page, active, ...(search.trim() ? { search: search.trim() } : {}) }
+  const query = { page, active, ...(type ? { type } : {}), ...(search.trim() ? { search: search.trim() } : {}) }
   const employees = useQuery({
     queryKey: ['employees', query],
     queryFn: () => unwrap(api.GET('/api/v1/manage/employees/', { params: { query } })),
@@ -90,6 +96,14 @@ export function EmployeesPage() {
           <option value="false">Deaktiv qilinganlar</option>
           <option value="all">Hammasi</option>
         </Select>
+        <Select className="max-w-[180px]" value={type} onChange={(e) => (setType(e.target.value as EmployeeType | ''), setPage(1))}>
+          <option value="">Barcha turlar</option>
+          {(Object.keys(EMPLOYEE_TYPES) as EmployeeType[]).map((key) => (
+            <option key={key} value={key}>
+              {EMPLOYEE_TYPES[key]}
+            </option>
+          ))}
+        </Select>
       </div>
       {message && (
         <div className="mb-4 flex items-center justify-between rounded-xl bg-info px-4 py-3 text-sm text-primary">
@@ -120,6 +134,7 @@ export function EmployeesPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-1.5">
+                    {e.employee_type === 'collector' && <Badge tone="info">Undiruvchi</Badge>}
                     {!e.is_active && <Badge tone="neutral">Deaktiv</Badge>}
                     {e.is_enrolled ? <Badge>Yuz ro'yxatda</Badge> : <Badge tone="warning">Yuz yo'q</Badge>}
                     {e.can_enroll && <Badge tone="info">Ro'yxat ochiq</Badge>}
@@ -208,6 +223,7 @@ function EmployeeForm({
     position: employee?.position ?? '',
     branch: String(employee?.branch.id ?? branches[0]?.id ?? ''),
     shift: String(employee?.shift.id ?? ''),
+    employee_type: (employee?.employee_type ?? '') as EmployeeType | '',
   })
   const [error, setError] = useState<string | null>(null)
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm({ ...form, [key]: e.target.value })
@@ -220,6 +236,7 @@ function EmployeeForm({
         position: form.position,
         branch: Number(form.branch),
         shift: Number(form.shift),
+        employee_type: form.employee_type as EmployeeType,
       }
       return employee
         ? unwrap(api.PATCH('/api/v1/manage/employees/{id}/', { params: { path: { id: employee.id } }, body: common }))
@@ -266,9 +283,27 @@ function EmployeeForm({
             <Input value={form.last_name} onChange={set('last_name')} required />
           </Field>
         </div>
-        <Field label="Lavozim">
-          <Input value={form.position} onChange={set('position')} />
-        </Field>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Xodim turi">
+            <Select value={form.employee_type} onChange={set('employee_type')} required>
+              <option value="">Tanlang</option>
+              {(Object.keys(EMPLOYEE_TYPES) as EmployeeType[]).map((key) => (
+                <option key={key} value={key}>
+                  {EMPLOYEE_TYPES[key]}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label="Lavozim">
+            <Input value={form.position} onChange={set('position')} />
+          </Field>
+        </div>
+        {form.employee_type === 'collector' && (
+          <p className="text-xs text-muted">
+            Undiruvchi ofisdan tashqarida ham Keldim/Ketdim qila oladi (shartnoma raqami bilan) — uni "Undiruvchilar
+            davomati" bo'limida tekshiruvchi tasdiqlaydi.
+          </p>
+        )}
         <div className="grid grid-cols-2 gap-3">
           <Field label="Filial">
             <Select value={form.branch} onChange={set('branch')} required>

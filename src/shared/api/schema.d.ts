@@ -539,6 +539,90 @@ export interface paths {
         patch: operations["manage_holidays_partial_update"];
         trace?: never;
     };
+    "/api/v1/manage/offsite-checks/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Undiruvchilarning ofisdan tashqari Keldim/Ketdim'lari: ro'yxat, tasdiqlash, rad etish.
+         *
+         *     Faqat admin va "undiruvchilar davomatini tasdiqlaydi" belgisi bor menejer (o'z filiallari).
+         */
+        get: operations["manage_offsite_checks_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/offsite-checks/{id}/approve/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Undiruvchilarning ofisdan tashqari Keldim/Ketdim'lari: ro'yxat, tasdiqlash, rad etish.
+         *
+         *     Faqat admin va "undiruvchilar davomatini tasdiqlaydi" belgisi bor menejer (o'z filiallari).
+         */
+        post: operations["manage_offsite_checks_approve_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/offsite-checks/{id}/reject/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description Undiruvchilarning ofisdan tashqari Keldim/Ketdim'lari: ro'yxat, tasdiqlash, rad etish.
+         *
+         *     Faqat admin va "undiruvchilar davomatini tasdiqlaydi" belgisi bor menejer (o'z filiallari).
+         */
+        post: operations["manage_offsite_checks_reject_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/manage/offsite-checks/count/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description Undiruvchilarning ofisdan tashqari Keldim/Ketdim'lari: ro'yxat, tasdiqlash, rad etish.
+         *
+         *     Faqat admin va "undiruvchilar davomatini tasdiqlaydi" belgisi bor menejer (o'z filiallari).
+         */
+        get: operations["manage_offsite_checks_count_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/manage/profile/": {
         parameters: {
             query?: never;
@@ -663,7 +747,7 @@ export interface components {
             readonly id: number;
             employee: components["schemas"]["PanelEmployeeBrief"];
             /** Turi */
-            kind: components["schemas"]["KindEnum"];
+            kind: components["schemas"]["AttemptKindEnum"];
             kind_display: string;
             /** Muvaffaqiyatli */
             success: boolean;
@@ -683,6 +767,13 @@ export interface components {
             accuracy?: number | null;
             readonly has_photo: boolean;
         };
+        /**
+         * @description * `check_in` - Kelish
+         *     * `check_out` - Ketish
+         *     * `enroll` - Yuz ro'yxati
+         * @enum {string}
+         */
+        AttemptKindEnum: "check_in" | "check_out" | "enroll";
         Attendance: {
             readonly id: number;
             /**
@@ -735,6 +826,24 @@ export interface components {
             readonly check_out_distance_m: number | null;
             /** @description Kelish va ketish orasidagi vaqt, daqiqa. */
             readonly worked_minutes: number | null;
+            /**
+             * Kelish tekshiruvi
+             * @description Bo'sh — ofisda.
+             *
+             *     * `pending` - Tasdiq kutilmoqda
+             *     * `approved` - Tasdiqlandi
+             *     * `rejected` - Rad etildi
+             */
+            check_in_review?: components["schemas"]["ReviewStatusEnum"] | components["schemas"]["BlankEnum"];
+            /**
+             * Ketish tekshiruvi
+             * @description Bo'sh — ofisda.
+             *
+             *     * `pending` - Tasdiq kutilmoqda
+             *     * `approved` - Tasdiqlandi
+             *     * `rejected` - Rad etildi
+             */
+            check_out_review?: components["schemas"]["ReviewStatusEnum"] | components["schemas"]["BlankEnum"];
         };
         /**
          * @description * `present` - Keldi
@@ -791,6 +900,11 @@ export interface components {
              *     * `turn_right` - turn_right
              */
             challenge: components["schemas"]["ChallengeEnum"];
+            /**
+             * @description Undiruvchi ofisdan tashqarida bo'lsa majburiy (masalan HN12345). Ofisda e'tiborga olinmaydi.
+             * @default
+             */
+            contract_number: string;
         };
         /**
          * @description * `normal` - Normal
@@ -824,6 +938,13 @@ export interface components {
             /** @description Bayram nomi (shu kun bayram bo'lsa) */
             holiday: string | null;
             readonly has_check_in_photo: boolean;
+            /**
+             * @description Bo'sh — ofisda qayd etilgan
+             * @default
+             */
+            check_in_review: string;
+            /** @default  */
+            check_out_review: string;
         };
         /**
          * @description * `present` - present
@@ -852,6 +973,8 @@ export interface components {
             holiday: number;
             day_off: number;
             checked_out: number;
+            /** @description Ofisdan tashqari qaydi tasdiq kutayotgan undiruvchilar */
+            pending_review: number;
         };
         EmployeeCreateRequest: {
             /** @description Masalan: +998 90 123 45 67 */
@@ -861,11 +984,18 @@ export interface components {
             last_name: string;
             /** @default  */
             position: string;
+            employee_type: components["schemas"]["EmployeeTypeEnum"];
             branch: number;
             shift: number;
             /** @default true */
             can_enroll: boolean;
         };
+        /**
+         * @description * `office` - Ofis xodimi
+         *     * `collector` - Undiruvchi
+         * @enum {string}
+         */
+        EmployeeTypeEnum: "office" | "collector";
         EnrollInputRequest: {
             /** Format: double */
             lat: number;
@@ -887,13 +1017,6 @@ export interface components {
         Health: {
             status: string;
         };
-        /**
-         * @description * `check_in` - Kelish
-         *     * `check_out` - Ketish
-         *     * `enroll` - Yuz ro'yxati
-         * @enum {string}
-         */
-        KindEnum: "check_in" | "check_out" | "enroll";
         LoginRequest: {
             /** @description Masalan: +998 90 123 45 67 yoki 901234567 */
             phone: string;
@@ -910,6 +1033,13 @@ export interface components {
             first_name: string;
             last_name: string;
             position: string;
+            /**
+             * @description collector — ofisdan tashqarida ham qayd eta oladi
+             *
+             *     * `office` - Ofis xodimi
+             *     * `collector` - Undiruvchi
+             */
+            employee_type: components["schemas"]["EmployeeTypeEnum"];
             branch: components["schemas"]["BranchBrief"];
             shift: components["schemas"]["Shift"];
             today_shift: components["schemas"]["TodayShift"] | null;
@@ -946,6 +1076,82 @@ export interface components {
             /** @description Soniya. */
             expires_in: number;
         };
+        OffsiteCheck: {
+            readonly id: number;
+            employee: components["schemas"]["PanelEmployeeBrief"];
+            attendance_id: number;
+            /** Format: date */
+            date: string;
+            /** Turi */
+            readonly kind: components["schemas"]["OffsiteCheckKindEnum"];
+            kind_display: string;
+            /** Holat */
+            readonly status: components["schemas"]["ReviewStatusEnum"];
+            status_display: string;
+            /**
+             * Format: date-time
+             * @description Keldim/Ketdim vaqti (server)
+             */
+            readonly checked_at: string;
+            /** Shartnoma raqami */
+            readonly contract_number: string;
+            /**
+             * Kenglik
+             * Format: double
+             */
+            readonly lat: number;
+            /**
+             * Uzunlik
+             * Format: double
+             */
+            readonly lng: number;
+            /** @description GPS aniqligi, metr */
+            readonly accuracy: number | null;
+            /** @description Filialgacha masofa, metr */
+            readonly distance_m: number;
+            /**
+             * Format: double
+             * @description Yuz mosligi (0..1)
+             */
+            readonly score: number | null;
+            check_in_status: string;
+            late_minutes: number;
+            readonly has_photo: boolean;
+            /**
+             * Qayd etilgan
+             * Format: date-time
+             */
+            readonly created_at: string;
+            /** @description 24 soatdan ko'p javobsiz */
+            readonly is_overdue: boolean;
+            readonly reviewed_by_name: string | null;
+            /**
+             * Tekshirilgan vaqt
+             * Format: date-time
+             */
+            readonly reviewed_at: string | null;
+            /** Izoh */
+            readonly review_comment: string;
+        };
+        /**
+         * @description * `check_in` - Kelish
+         *     * `check_out` - Ketish
+         * @enum {string}
+         */
+        OffsiteCheckKindEnum: "check_in" | "check_out";
+        OffsiteCount: {
+            pending: number;
+            /** @description 24 soatdan ko'p javobsiz */
+            overdue: number;
+        };
+        OffsiteRejectRequest: {
+            /** @description Rad etish sababi (majburiy) */
+            comment: string;
+        };
+        OffsiteReviewRequest: {
+            /** @default  */
+            comment: string;
+        };
         PaginatedAttemptList: {
             /** @example 123 */
             count: number;
@@ -975,6 +1181,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Attendance"][];
+        };
+        PaginatedOffsiteCheckList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["OffsiteCheck"][];
         };
         PaginatedPanelEmployeeList: {
             /** @example 123 */
@@ -1076,6 +1297,14 @@ export interface components {
             readonly last_name: string;
             /** Lavozim */
             position?: string;
+            /**
+             * Xodim turi
+             * @description Undiruvchi ofisdan tashqarida ham Keldim/Ketdim qila oladi — tekshiruvchi tasdiqlaydi.
+             *
+             *     * `office` - Ofis xodimi
+             *     * `collector` - Undiruvchi
+             */
+            employee_type?: components["schemas"]["EmployeeTypeEnum"];
             readonly branch: components["schemas"]["PanelBranchBrief"];
             readonly shift: components["schemas"]["PanelShiftBrief"];
             /** Faol */
@@ -1093,6 +1322,7 @@ export interface components {
             readonly full_name: string;
             phone: string;
             position: string;
+            employee_type: components["schemas"]["EmployeeTypeEnum"];
             branch: string;
         };
         PanelHoliday: {
@@ -1178,6 +1408,7 @@ export interface components {
             first_name?: string;
             last_name?: string;
             position?: string;
+            employee_type?: components["schemas"]["EmployeeTypeEnum"];
             branch?: number;
             shift?: number;
         };
@@ -1235,6 +1466,7 @@ export interface components {
             phone: string;
             role: string;
             is_admin: boolean;
+            can_review_collector_attendance: boolean;
             branches: components["schemas"]["PanelBranchBrief"][];
         };
         /**
@@ -1242,6 +1474,7 @@ export interface components {
          *     * `mock_location` - Soxta lokatsiya
          *     * `low_accuracy` - GPS aniqligi past
          *     * `out_of_range` - Ofisdan tashqarida
+         *     * `contract_number_required` - Shartnoma raqami kiritilmagan
          *     * `no_face` - Yuz topilmadi
          *     * `multiple_faces` - Bir nechta yuz
          *     * `face_too_small` - Yuz juda kichik
@@ -1263,12 +1496,19 @@ export interface components {
          *     * `face_service_error` - Yuz servisi xatosi
          * @enum {string}
          */
-        ReasonEnum: "ok" | "mock_location" | "low_accuracy" | "out_of_range" | "no_face" | "multiple_faces" | "face_too_small" | "low_quality" | "invalid_image" | "image_too_large" | "face_mismatch" | "enroll_inconsistent" | "enroll_not_allowed" | "no_consent" | "not_enrolled" | "inactive_employee" | "not_work_day" | "outside_shift_window" | "not_checked_in" | "already_done" | "invalid_nonce" | "spoof_detected" | "face_service_error";
+        ReasonEnum: "ok" | "mock_location" | "low_accuracy" | "out_of_range" | "contract_number_required" | "no_face" | "multiple_faces" | "face_too_small" | "low_quality" | "invalid_image" | "image_too_large" | "face_mismatch" | "enroll_inconsistent" | "enroll_not_allowed" | "no_consent" | "not_enrolled" | "inactive_employee" | "not_work_day" | "outside_shift_window" | "not_checked_in" | "already_done" | "invalid_nonce" | "spoof_detected" | "face_service_error";
         Result: {
             code: string;
             message: string;
             attendance: components["schemas"]["Attendance"];
         };
+        /**
+         * @description * `pending` - Tasdiq kutilmoqda
+         *     * `approved` - Tasdiqlandi
+         *     * `rejected` - Rad etildi
+         * @enum {string}
+         */
+        ReviewStatusEnum: "pending" | "approved" | "rejected";
         SetPasswordRequest: {
             password: string;
         };
@@ -1974,6 +2214,8 @@ export interface operations {
                 page_size?: number;
                 /** @description Ism, familiya, telefon yoki lavozim */
                 search?: string;
+                /** @description Xodim turi */
+                type?: "collector" | "office";
             };
             header?: never;
             path?: never;
@@ -2297,6 +2539,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PanelHoliday"];
+                };
+            };
+        };
+    };
+    manage_offsite_checks_list: {
+        parameters: {
+            query?: {
+                branch?: number;
+                /** @description YYYY-MM-DD */
+                date_from?: string;
+                /** @description YYYY-MM-DD */
+                date_to?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description Standart: pending */
+                status?: "all" | "approved" | "pending" | "rejected";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedOffsiteCheckList"];
+                };
+            };
+        };
+    };
+    manage_offsite_checks_approve_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this ofisdan tashqari qayd. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["OffsiteReviewRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OffsiteReviewRequest"];
+                "multipart/form-data": components["schemas"]["OffsiteReviewRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OffsiteCheck"];
+                };
+            };
+        };
+    };
+    manage_offsite_checks_reject_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this ofisdan tashqari qayd. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OffsiteRejectRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OffsiteRejectRequest"];
+                "multipart/form-data": components["schemas"]["OffsiteRejectRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OffsiteCheck"];
+                };
+            };
+        };
+    };
+    manage_offsite_checks_count_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OffsiteCount"];
                 };
             };
         };

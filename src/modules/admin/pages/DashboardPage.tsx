@@ -81,7 +81,17 @@ export function DashboardPage() {
           value={s?.scheduled}
           hint={s ? offHint(s) : ''}
         />
-        <Stat label="Keldi" value={s?.came} hint={s ? `shundan ${s.on_time} tasi o'z vaqtida` : ''} tone="text-success" />
+        <Stat
+          label="Keldi"
+          value={s?.came}
+          hint={
+            s
+              ? `shundan ${s.on_time} tasi o'z vaqtida` +
+                (s.pending_review ? `; ${s.pending_review} tasi tasdiq kutmoqda (ofisdan tashqarida)` : '')
+              : ''
+          }
+          tone="text-success"
+        />
         <Stat label="Kechikib keldi" value={s?.late} hint="ish boshlanishidan kech kelganlar" tone="text-danger" />
         <Stat
           label="Kelmadi"
@@ -102,7 +112,10 @@ export function DashboardPage() {
               <tr key={row.employee.id} className="hover:bg-slate-50">
                 <td className="px-4 py-3">
                   <div className="font-semibold text-ink">{row.employee.full_name}</div>
-                  <div className="text-xs text-muted">{phone(row.employee.phone)}</div>
+                  <div className="text-xs text-muted">
+                    {phone(row.employee.phone)}
+                    {row.employee.employee_type === 'collector' && ' · Undiruvchi'}
+                  </div>
                 </td>
                 <td className="px-4 py-3 text-muted">{row.employee.branch}</td>
                 <td className="px-4 py-3">
@@ -112,12 +125,14 @@ export function DashboardPage() {
                 <td className="px-4 py-3">
                   <div className={`font-semibold ${row.status === 'late' ? 'text-danger' : 'text-ink'}`}>{time(row.check_in_at)}</div>
                   {row.status === 'late' && <div className="text-xs text-danger">+{duration(row.late_minutes)}</div>}
+                  <ReviewNote review={row.check_in_review} />
                 </td>
                 <td className="px-4 py-3">
                   <div className="font-semibold text-ink">{time(row.check_out_at)}</div>
                   {row.check_out_status === 'early_leave' && (
                     <div className="text-xs text-warning">{duration(row.early_leave_minutes)} erta</div>
                   )}
+                  <ReviewNote review={row.check_out_review} />
                 </td>
                 <td className="px-4 py-3">{duration(row.worked_minutes)}</td>
                 <td className="px-4 py-3 text-muted">
@@ -147,6 +162,14 @@ export function DashboardPage() {
       )}
     </>
   )
+}
+
+/** Undiruvchining ofisdan tashqari qaydi: tekshiruvchi qarori (ofisda bo'lsa — hech narsa). */
+function ReviewNote({ review }: { review: string }) {
+  if (review === 'pending') return <div className="text-xs font-semibold text-warning">📍 tasdiq kutilmoqda</div>
+  if (review === 'approved') return <div className="text-xs text-success">📍 tasdiqlangan</div>
+  if (review === 'rejected') return <div className="text-xs font-semibold text-danger">📍 rad etilgan</div>
+  return null
 }
 
 /** "6 ta faol xodimdan; 2 tasi dam olishda, 1 tasi bayramda". */

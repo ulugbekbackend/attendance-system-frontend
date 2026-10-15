@@ -14,5 +14,7 @@ export type Holiday = Schemas['PanelHoliday']
 export type StatsSummary = Schemas['StatsSummary']
 export type StatsEmployeeRow = Schemas['StatsEmployeeRow']
 export type ConsentText = Schemas['PanelConsentText']
+export type OffsiteCheck = Schemas['OffsiteCheck']
+export type EmployeeType = Schemas['EmployeeTypeEnum']
 
 export type Paginated<T> = { count: number; next: string | null; previous: string | null; results: T[] }
