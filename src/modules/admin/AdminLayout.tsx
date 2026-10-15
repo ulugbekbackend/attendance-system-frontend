@@ -13,6 +13,7 @@ const NAV: { to: string; label: string; icon: string; end?: boolean; adminOnly?:
   { to: '/admin/branches', label: 'Filiallar', icon: '🏢' },
   { to: '/admin/shifts', label: 'Smenalar', icon: '🕘' },
   { to: '/admin/holidays', label: 'Bayramlar', icon: '🎉' },
+  { to: '/admin/consent-texts', label: 'Rozilik matni', icon: '📄', adminOnly: true },
 ]
 
 export type AdminContext = { profile: Profile }

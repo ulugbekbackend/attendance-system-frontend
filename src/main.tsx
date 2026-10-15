@@ -7,6 +7,7 @@ import './index.css'
 import { AdminLayout } from './modules/admin/AdminLayout'
 import { AttemptsPage } from './modules/admin/pages/AttemptsPage'
 import { BranchesPage } from './modules/admin/pages/BranchesPage'
+import { ConsentTextsPage } from './modules/admin/pages/ConsentTextsPage'
 import { DashboardPage } from './modules/admin/pages/DashboardPage'
 import { EmployeesPage } from './modules/admin/pages/EmployeesPage'
 import { HolidaysPage } from './modules/admin/pages/HolidaysPage'
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
       { path: 'branches', element: <BranchesPage /> },
       { path: 'shifts', element: <ShiftsPage /> },
       { path: 'holidays', element: <HolidaysPage /> },
+      { path: 'consent-texts', element: <ConsentTextsPage /> },
     ],
   },
   { path: '*', element: <Navigate to="/admin" replace /> },
