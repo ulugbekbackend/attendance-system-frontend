@@ -33,7 +33,7 @@ export function ReportPage() {
     <>
       <PageHeader
         title="Hisobot"
-        subtitle="Tanlangan davr bo'yicha kechikishlar, kelmaganlar va o'rtacha kelish vaqti (ko'pi bilan 62 kun)"
+        subtitle="Raqamlar barcha xodimlar bo'yicha qo'shib hisoblanadi: 5 xodim 10 kundan ishlasa — 50 ish kuni. Davr ko'pi bilan 62 kun."
         actions={
           <>
             <Field label="Dan">
@@ -60,15 +60,24 @@ export function ReportPage() {
 
       {stats.isError && <ErrorBox>{stats.error.message}</ErrorBox>}
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
-        <Stat label="Ish kunlari" value={t?.work_days} hint={t?.holiday ? `+ ${t.holiday} bayram` : ''} />
-        <Stat label="Kelgan" value={t?.came} hint={t ? `${t.on_time} ta o'z vaqtida` : ''} tone="text-success" />
-        <Stat label="Kechikkan" value={t?.late} hint={t?.late ? `jami ${duration(t.late_minutes)}` : ''} tone="text-danger" />
-        <Stat label="Kelmagan" value={t?.absent} tone="text-danger" />
-        <Stat label="Erta ketgan" value={t?.early_leave} tone="text-warning" />
+        <Stat
+          label="Ish kunlari"
+          value={t?.work_days}
+          hint={t ? `barcha xodimlar bo'yicha jami${t.holiday ? `; ${t.holiday} kun bayram — kirmagan` : ''}` : ''}
+        />
+        <Stat label="Kelgan kunlar" value={t?.came} hint={t ? `shundan ${t.on_time} tasida o'z vaqtida` : ''} tone="text-success" />
+        <Stat
+          label="Kechikishlar"
+          value={t?.late}
+          hint={t?.late ? `jami ${duration(t.late_minutes)} kechikilgan` : "kechikish yo'q"}
+          tone="text-danger"
+        />
+        <Stat label="Kelmagan kunlar" value={t?.absent} hint="ish kuni bo'la turib kelinmagan" tone="text-danger" />
+        <Stat label="Erta ketishlar" value={t?.early_leave} hint="smena tugashidan oldin ketilgan" tone="text-warning" />
         <Stat
           label="O'rtacha kelish"
           value={t?.average_check_in ?? undefined}
-          hint={t?.late ? `kechikish o'rtacha ${duration(t.average_late_minutes)}` : ''}
+          hint={t?.late ? `bitta kechikish o'rtacha ${duration(t.average_late_minutes)}` : ''}
         />
       </div>
 

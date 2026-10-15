@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useOutletContext } from 'react-router'
 
 import { api, unwrap } from '../../../shared/api/client'
-import type { DailyRow } from '../../../shared/api/types'
+import type { DailyRow, DailySummary } from '../../../shared/api/types'
 import { duration, phone, time, todayIso } from '../../../shared/format'
 import { Badge, Button, Card, EmptyRow, ErrorBox, Field, Input, PageHeader, Select, Spinner, Table, type Tone } from '../../../shared/ui/ui'
 import type { AdminContext } from '../AdminLayout'
@@ -77,14 +77,19 @@ export function DashboardPage() {
 
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <Stat
-          label="Ish kuni"
+          label="Bugun ishlashi kerak"
           value={s?.scheduled}
-          hint={s ? `${s.employees} ta faol xodim${s.holiday ? `, ${s.holiday} ta bayram` : ''}` : ''}
+          hint={s ? offHint(s) : ''}
         />
-        <Stat label="Kelganlar" value={s?.came} hint={s ? `${s.on_time} ta o'z vaqtida` : ''} tone="text-success" />
-        <Stat label="Kechikkanlar" value={s?.late} tone="text-danger" />
-        <Stat label="Kelmaganlar" value={s?.absent} hint={s?.waiting ? `${s.waiting} ta kutilmoqda` : ''} tone="text-danger" />
-        <Stat label="Ketganlar" value={s?.checked_out} />
+        <Stat label="Keldi" value={s?.came} hint={s ? `shundan ${s.on_time} tasi o'z vaqtida` : ''} tone="text-success" />
+        <Stat label="Kechikib keldi" value={s?.late} hint="ish boshlanishidan kech kelganlar" tone="text-danger" />
+        <Stat
+          label="Kelmadi"
+          value={s?.absent}
+          hint={s?.waiting ? `yana ${s.waiting} tasi hali kelmagan — smena davom etyapti` : 'smenasi tugagan, kelmaganlar'}
+          tone="text-danger"
+        />
+        <Stat label="Ishdan ketdi" value={s?.checked_out} hint={'"Ketdim"ni bosganlar'} />
       </div>
 
       {rows.isError && <ErrorBox>{rows.error.message}</ErrorBox>}
@@ -142,6 +147,12 @@ export function DashboardPage() {
       )}
     </>
   )
+}
+
+/** "6 ta faol xodimdan; 2 tasi dam olishda, 1 tasi bayramda". */
+function offHint(s: DailySummary): string {
+  const off = [s.day_off && `${s.day_off} tasi dam olishda`, s.holiday && `${s.holiday} tasi bayramda`].filter(Boolean)
+  return `${s.employees} ta faol xodimdan` + (off.length ? `; ${off.join(', ')}` : '')
 }
 
 function Stat({ label, value, hint, tone = 'text-ink' }: { label: string; value?: number; hint?: string; tone?: string }) {
